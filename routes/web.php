@@ -10,7 +10,11 @@ use App\Http\Controllers\LinkCompartilhamentoController;
 use App\Http\Controllers\TopicoController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::view('/', 'home')->name('home');
+
+// Tela de resultados: a página carrega os dados de `busca.index` (JSON) pelo navegador,
+// então o limite diário e o registro no histórico continuam sendo feitos por aquela rota.
+Route::view('resultados', 'resultados')->name('resultados');
 
 Route::get('busca', [BuscaController::class, 'index'])
     ->middleware('limite.busca')
@@ -24,6 +28,8 @@ Route::get('compartilhado/{token}', [CompartilhadoController::class, 'show'])
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::view('favoritos', 'favoritos')->name('favoritos');
+    Route::view('meu-historico', 'historico')->name('historico.pagina');
 
     Route::resource('grupos', GrupoBookmarkController::class)
         ->parameters(['grupos' => 'grupo'])
